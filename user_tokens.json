@@ -1,0 +1,20 @@
+TOKENS_FILE = "user_tokens.json"
+
+def load_tokens():
+    if os.path.exists(TOKENS_FILE):
+        with open(TOKENS_FILE, "r") as f:
+            return json.load(f)
+    return {}
+
+def save_tokens(tokens_data):
+    with open(TOKENS_FILE, "w") as f:
+        json.dump(tokens_data, f, indent=4)
+
+def add_tokens(username, amount):
+    tokens = load_tokens()
+    tokens[username] = tokens.get(username, 0) + amount
+    save_tokens(tokens)
+
+def get_user_tokens(username):
+    tokens = load_tokens()
+    return tokens.get(username, 0)

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>SwacchMap - Real-time waste reporting</h1>
+  <p>Use the map to view reported waste locations. Please <strong>Log in</strong> to submit a report.</p>
+
+  <div id="map" style="height:70vh"></div>
+
+  <script src="{{ url_for('static', filename='map.js') }}"></script>
+  <script>
+    // initialize map with user login status and endpoints
+    window.SWACCH = {
+      apiReports: "{{ url_for('api_reports') }}",
+      reportEndpoint: "{{ url_for('report') }}",
+      loggedIn: {{ 'true' if session.get('user_id') else 'false' }},
+      userLat: null, userLon: null
+    };
+    // map.js will use SWACCH global
+  </script>
+{% endblock %}

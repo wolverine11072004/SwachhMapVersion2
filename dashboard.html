@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Admin Dashboard - Reports</h2>
+  <table border="1" cellpadding="6">
+    <tr><th>ID</th><th>User</th><th>Lat</th><th>Lon</th><th>Image</th><th>Desc</th><th>Status</th><th>Action</th></tr>
+    {% for r in reports %}
+      <tr>
+        <td>{{ r['id'] }}</td>
+        <td>{{ r['user_name'] }}</td>
+        <td>{{ r['lat'] }}</td>
+        <td>{{ r['lon'] }}</td>
+        <td>{% if r['image_path'] %}<img src="{{ url_for('uploaded_file', filename=r['image_path'].split('/')[-1]) }}" width="120">{% endif %}</td>
+        <td>{{ r['description'] }}</td>
+        <td>{{ r['status'] }}</td>
+        <td>
+          {% if r['status'] != 'cleaned' %}
+            <form method="post" action="{{ url_for('mark_clean', report_id=r['id']) }}"><button type="submit">Mark cleaned</button></form>
+          {% else %}
+            —
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}
